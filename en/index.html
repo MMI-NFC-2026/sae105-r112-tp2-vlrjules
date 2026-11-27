@@ -2,17 +2,61 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home En</title>
-  <link rel="stylesheet" href="/src/css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>
-  <a href="../fr/index.html" onclick="document.cookie = 'nf_lang=fr; path=/ ; SameSite=Strict'">FR</a>
-  <h1>Home in English</h1>
-  <a href="./autre-page.html">Other content</a>
+  <header class="header header--home">
+
+    <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><!-- La commande popovertarget definie l'élément comme cible pour passer en popover -->
+
+        <img src="../public/icones/hamburger.svg" alt="Menu">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Main menu">
+      <button class="menu__close burger burger--close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close the menu" autofocus><!-- La commande permet de crée un bouton de fermeture du menu -->
+        <img src="../public/icones/close.svg" alt="Close">
+      </button>
+      <ul class="menu__list">
+        <li class="menu__item"><a href="index.html">Home</a></li>
+        <li class="menu__item">
+        <details>
+          <summary>List of cats</summary>
+        <a href="chat-1.html">Cat 1</a>
+        <a href="chat-2.html">Cat 2</a>
+        </details>
+      </li>
+       <li class="menu__item">
+        <details>
+          <summary>List of dogs</summary>
+        <a href="chien-1.html">Dog 1</a>
+        <a href="chien-2.html">Dog 2</a>
+        </details>
+      </li>
+      <li class="menu__item"><a class="menu__link" href="#">Menu item three</a></li>
+      <li class="menu__item"><a class="menu__link" href="#">Menu item four</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Menu test</h1>
+    <p>
+      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Veniam fugit maiores accusamus quisquam ad veritatis
+      officiis numquam ex rem porro, amet sapiente eaque. Rerum excepturi eaque atque ipsa quos mollitia.
+
+    </p>
+    <h2>List of cats</h2>
+   <a class="chat" href="chat-1.html">Cat 1</a>
+    <a class="chat" href="chat-2.html">Cat 2</a>
+    <h2>List of dogs</h2>
+    <a class="chien" href="chien-1.html">Dog 1</a>
+    <a class="chien" href="chien-2.html">Dog 2</a>
+  </main>
+
 </body>
 
 </html>
