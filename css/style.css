@@ -88,3 +88,18 @@ html:has(.menu:popover-open) {    /* On utilise :has() pour tester un élément 
 }
 
 
+
+/* Bouton de changement de langue (FR / EN) */
+.lang {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  text-decoration: none;
+  color: black;
+  background-color: #eee;
+}
+
+.lang:hover {
+  background-color: #ddd;
+}
