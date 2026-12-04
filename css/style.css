@@ -1,1 +1,105 @@
-/* code css à faire */
+/* On Ajoute une régle CSS ayant pour sélecteur .menu qui indique de trouvé les éléments de classe "menu" (class="menu") dans l'HTML. Cette règle fixe les propriétés CSS */
+
+.menu {
+  width: 100%; /* hauteur : 100% du parent */
+  height: 100%; /* largeur : 100% du parent */
+  border: 0; /* pas de bord (épaisseur 0) */
+}
+/* L'élément html est la racine du document HTML. On veut qu'il ne puisse pas scroller quand le menu (.menu) est ouvert (aka. répond au pseudosélecteur :popover-open) */
+html:has(.menu:popover-open) {    /* On utilise :has() pour tester un élément enfant. */
+  overflow: hidden; /* l'ajout de overflow: hidden à l'ouverture du menu empêche le scroll de la page en arrière. */
+}
+
+
+/* La propriété CSS cursor permet de changer l'apparence du curseur.Il permet quand on passe le curseur sur un élément cliquable */
+.burger {
+  cursor: pointer;
+}
+
+/* On complète le bloc existant */
+.menu {
+
+/* Transition de 400ms, y compris sur les propriétés à valeurs discrètes */
+  transition: 400ms allow-discrete;
+  /* Le menu commence avec une opacité à 0, donc transparent */
+  opacity: 0;
+}
+/* Quand le menu est visible (popover ouvert) */
+.menu:popover-open {
+/* L'opacité passe à 1 progressivement grâce à la transition */
+  opacity: 1;
+}
+/* Permet d'avoir une animation même si le menu était en display:none */
+@starting-style {
+  .menu:popover-open {
+ /* L'animation commence avec une opacité à 0 */
+    opacity: 0;
+  }
+}
+/* maintien le bouton à sa position initiale */
+@starting-style {
+  .menu:popover-open .burger--close {
+    transform: none;
+  }
+}
+
+
+/* Pour les utilisateurs qui préfèrent réduire les mouvements il peut les desactiver dans la console  */
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu .burger--close {
+    transition: none;
+  }
+}
+.burger {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.chat {
+  display: block;
+  width: fit-content;
+  padding: 8px 15px;
+  margin-bottom: 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  text-decoration: none;
+  color: black;
+  background-color: #eee;
+}
+
+.chien {
+  display: block;
+  width: fit-content;
+  padding: 8px 15px;
+  margin-bottom: 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  text-decoration: none;
+  color: black;
+  background-color: #eee;
+}
+
+.chien:hover {
+  background-color: #ddd;
+}
+
+
+
+/* Bouton de changement de langue (FR / EN) */
+.lang {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  text-decoration: none;
+  color: black;
+  background-color: #eee;
+}
+
+.lang:hover {
+  background-color: #ddd;
+}
